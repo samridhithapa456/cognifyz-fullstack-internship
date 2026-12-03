@@ -1,0 +1,19 @@
+<%- include('partials/header', { title: 'Registration received' }) %>
+
+<section class="card">
+  <h2>You're registered, <%= entry.name %>.</h2>
+  <dl>
+    <dt>Registration</dt><dd>#<%= entry.id %></dd>
+    <dt>Email</dt><dd><%= entry.email %></dd>
+    <dt>Mobile</dt><dd><%= entry.phone %></dd>
+    <dt>Age</dt><dd><%= entry.age %></dd>
+    <dt>Workshop</dt><dd><%= entry.workshop === 'Other' ? 'Other: ' + entry.otherWorkshop : entry.workshop %></dd>
+    <dt>Session</dt><dd><%= entry.session %></dd>
+    <dt>Skills</dt><dd><%= entry.skills.join(', ') %></dd>
+    <dt>Reason</dt><dd><%= entry.bio || 'Not provided' %></dd>
+    <dt>Submitted</dt><dd><%= entry.submittedAt %></dd>
+  </dl>
+  <a class="button" href="/">Register someone else</a>
+</section>
+
+<%- include('partials/footer') %>

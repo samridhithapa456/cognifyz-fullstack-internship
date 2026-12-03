@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Enrolment Form</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Course enrolment</h1>
+    <nav>
+      <a href="/">Enrol</a>
+      <a href="/submissions">All submissions</a>
+    </nav>
+  </header>
+
+  <main>
+    <form action="/submit" method="POST" class="card">
+      <h2>Your details</h2>
+
+      <div class="field">
+        <label for="name">Full name</label>
+        <input type="text" id="name" name="name" placeholder="e.g. Samridhi Thapa" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+      </div>
+
+      <div class="field">
+        <label for="course">Course</label>
+        <select id="course" name="course" required>
+          <option value="">Choose a course</option>
+          <% courses.forEach(function(c) { %>
+            <option value="<%= c %>"><%= c %></option>
+          <% }); %>
+        </select>
+      </div>
+
+      <fieldset class="field">
+        <legend>Learning mode</legend>
+        <label class="inline"><input type="radio" name="mode" value="Online" checked> Online</label>
+        <label class="inline"><input type="radio" name="mode" value="Offline"> Offline</label>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>Interests (pick any)</legend>
+        <label class="inline"><input type="checkbox" name="interests" value="Projects"> Projects</label>
+        <label class="inline"><input type="checkbox" name="interests" value="Internships"> Internships</label>
+        <label class="inline"><input type="checkbox" name="interests" value="Certification"> Certification</label>
+      </fieldset>
+
+      <div class="field">
+        <label for="message">Anything else we should know?</label>
+        <textarea id="message" name="message" rows="4"></textarea>
+      </div>
+
+      <button type="submit">Submit enrolment</button>
+    </form>
+  </main>
+</body>
+</html>

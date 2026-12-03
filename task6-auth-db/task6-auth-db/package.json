@@ -1,0 +1,16 @@
+{
+  "name": "task6-auth-db",
+  "version": "1.0.0",
+  "description": "Cognifyz Full Stack Internship - Task 6: Database integration and user authentication",
+  "main": "server.js",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning test/db.test.js && node --disable-warning=ExperimentalWarning test/api.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

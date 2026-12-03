@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kettle &amp; Leaf | Small-batch coffee and tea</title>
+  <meta name="description" content="Small-batch coffee roasted every Tuesday and served the same week.">
+
+  <!-- lets the CSS hide .reveal items only when JavaScript is available -->
+  <script>document.documentElement.className += ' js';</script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 (CSS framework) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Our own CSS loads after Bootstrap so it can override it -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar navbar-expand-md sticky-top site-nav" data-bs-theme="dark">
+    <div class="container">
+      <a class="navbar-brand brand" href="#top">Kettle &amp; Leaf</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto gap-md-2">
+          <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#process">How we roast</a></li>
+          <li class="nav-item"><a class="nav-link" href="#stories">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link" href="#visit">Visit</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <header class="hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <h1 class="hero-title">Coffee roasted this week, poured today.</h1>
+            <p class="hero-sub">
+              Small-batch beans from farms we know by name. We roast every Tuesday and
+              sell out of each batch before the next one starts.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#menu" class="btn btn-saffron btn-lg">See the menu</a>
+              <a href="#visit" class="btn btn-ghost btn-lg">Visit the cafe</a>
+            </div>
+          </div>
+
+          <div class="col-lg-5 text-center">
+            <svg class="cup" viewBox="0 0 360 340" role="img" aria-label="A steaming cup of coffee on a saucer">
+              <ellipse cx="180" cy="302" rx="150" ry="24" fill="#0f2a23"/>
+              <ellipse cx="180" cy="292" rx="145" ry="24" fill="#f2f6f1"/>
+              <ellipse cx="180" cy="288" rx="104" ry="15" fill="#dbe5dc"/>
+              <path d="M270 178 C326 170 326 248 262 242" fill="none" stroke="#f2f6f1" stroke-width="16" stroke-linecap="round"/>
+              <path d="M90 150 H270 V205 C270 255 232 286 180 286 C128 286 90 255 90 205 Z" fill="#f2f6f1"/>
+              <path d="M91 196 H269" stroke="#f0b429" stroke-width="10"/>
+              <ellipse cx="180" cy="150" rx="90" ry="16" fill="#dbe5dc"/>
+              <ellipse cx="180" cy="151" rx="78" ry="11" fill="#6b4430"/>
+              <g fill="none" stroke="#f2f6f1" stroke-width="6" stroke-linecap="round">
+                <path class="steam s1" d="M148 124 C133 104 163 89 148 64"/>
+                <path class="steam s2" d="M180 118 C165 96 195 82 180 54"/>
+                <path class="steam s3" d="M212 124 C197 104 227 89 212 64"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section pb-0">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-4 reveal">
+            <div class="feature">
+              <h2 class="h5">Roasted every Tuesday</h2>
+              <p class="mb-0">Every bag has its roast date printed on it, so you always know how fresh it is.</p>
+            </div>
+          </div>
+          <div class="col-md-4 reveal">
+            <div class="feature">
+              <h2 class="h5">Bought direct from farms</h2>
+              <p class="mb-0">We buy from 14 growers and pay above fair-trade prices.</p>
+            </div>
+          </div>
+          <div class="col-md-4 reveal">
+            <div class="feature">
+              <h2 class="h5">Compostable packaging</h2>
+              <p class="mb-0">Bags, cups and lids break down in a normal compost bin.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MENU (Bootstrap tabs + grid) ============ -->
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+          <div>
+            <h2 class="section-title">What we pour</h2>
+            <p class="lead-narrow mb-0">Prices include tax. Ask for oat or almond milk at no extra charge.</p>
+          </div>
+          <ul class="nav nav-pills menu-tabs" id="menuTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="coffee-tab" data-bs-toggle="pill" data-bs-target="#coffee" type="button" role="tab" aria-controls="coffee" aria-selected="true">Coffee</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="tea-tab" data-bs-toggle="pill" data-bs-target="#tea" type="button" role="tab" aria-controls="tea" aria-selected="false">Tea</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="bakes-tab" data-bs-toggle="pill" data-bs-target="#bakes" type="button" role="tab" aria-controls="bakes" aria-selected="false">Bakes</button>
+            </li>
+          </ul>
+        </div>
+
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="coffee" role="tabpanel" aria-labelledby="coffee-tab" tabindex="0">
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+              <div class="col"><article class="menu-card"><div class="d-flex justify-content-between gap-3"><h3>Pour-over</h3><span class="price">&#8377;180</span></div><p>This week's single-origin, brewed by the cup.</p></article></div>
+              <div class="col"><article class="menu-card"><div class="d-flex justify-content-between gap-3"><h3>Flat white</h3><span class="price">&#8377;220</span></div><p>Double ristretto with steamed milk and a thin layer of foam.</p></article></div>
+              <div class="col"><article class="menu-card"><div class="d-flex justify-content-between gap-3"><h3>Cold brew</h3><span class="price">&#8377;240</span></div><p>Steeped for 18 hours, served over ice. Smooth and low in acidity.</p></article></div>
+              <div class="col"><article class="menu-card"><div class="d-flex justify-content-between gap-3"><h3>Espresso</h3><span class="price">&#8377;140</span></div><p>Our house blend, with notes of dark chocolate and orange peel.</p></article></div>
+              <div class="col"><article class="menu-card"><div class="d-flex justify-content-between gap-3"><h3>Cortado</h3><span class="price">&#8377;190</span></div><p>Equal parts espresso and warm milk. Small and strong.</p></article></div>
+              <div class="col"><article class="menu-card"><div class="d-flex justify-content-between gap-3"><h3>Jaggery latte</h3><span class="price">&#8377;230</span></div><p>Espresso, milk and a spoon of jaggery syrup.</p></article></div>
+            </div>
+          </div>
+
+          <div class="tab-pane fade" id="tea" role="tabpanel" aria-labelledby="tea-tab" tabindex="0">
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+              <div class="col"><article class="menu-card"><div class="d-flex justify-content-between gap-3"><h3>Masala chai</h3><span class="price">&#8377;120</span></div><p>Brewed with fresh ginger, cardamom and black pepper.</p></article></div>
+              <div class="col"><article class="menu-card"><div class="d-flex justify-content-between gap-3"><h3>Sencha</h3><span class="price">&#8377;150</span></div><p>Japanese green tea, grassy and light. Served by the pot.</p></article></div>
+              <div class="col"><article class="menu-card"><div class="d-flex justify-content-between gap-3"><h3>Hibiscus iced tea</h3><span class="price">&#8377;160</span></div><p>Tart, deep red and lightly sweetened with honey.</p></article></div>
+            </div>
+          </div>
+
+          <div class="tab-pane fade" id="bakes" role="tabpanel" aria-labelledby="bakes-tab" tabindex="0">
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+              <div class="col"><article class="menu-card"><div class="d-flex justify-content-between gap-3"><h3>Cardamom bun</h3><span class="price">&#8377;110</span></div><p>Baked each morning. Gone by noon on weekends.</p></article></div>
+              <div class="col"><article class="menu-card"><div class="d-flex justify-content-between gap-3"><h3>Banana loaf</h3><span class="price">&#8377;130</span></div><p>Made with jaggery and toasted walnuts.</p></article></div>
+              <div class="col"><article class="menu-card"><div class="d-flex justify-content-between gap-3"><h3>Olive oil cake</h3><span class="price">&#8377;150</span></div><p>Moist, lemony and not too sweet.</p></article></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS (CSS grid) ============ -->
+    <section class="section bg-white" id="process">
+      <div class="container">
+        <h2 class="section-title">From farm to cup in four steps</h2>
+        <p class="lead-narrow mb-5">The process is short on purpose. Fewer stops means fresher coffee.</p>
+
+        <ol class="steps list-unstyled">
+          <li class="step reveal"><span class="num">1</span><h3>Source</h3><p>We visit growers each harvest and buy only the lots we would drink ourselves.</p></li>
+          <li class="step reveal"><span class="num">2</span><h3>Roast</h3><p>Small batches of 12 kg, roasted on Tuesday and tasted before anything is bagged.</p></li>
+          <li class="step reveal"><span class="num">3</span><h3>Rest</h3><p>Beans rest for three days so the flavour settles. Then they go on the shelf.</p></li>
+          <li class="step reveal"><span class="num">4</span><h3>Brew</h3><p>We brew by weight and time, so a cup tastes the same on Monday and on Friday.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ REVIEWS (Bootstrap carousel) ============ -->
+    <section class="section quote-band" id="stories" data-bs-theme="dark">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <h2 class="section-title mb-4">What regulars say</h2>
+            <div id="reviews" class="carousel slide" aria-label="Customer reviews">
+              <div class="carousel-indicators">
+                <button type="button" data-bs-target="#reviews" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Review 1"></button>
+                <button type="button" data-bs-target="#reviews" data-bs-slide-to="1" aria-label="Review 2"></button>
+                <button type="button" data-bs-target="#reviews" data-bs-slide-to="2" aria-label="Review 3"></button>
+              </div>
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <blockquote class="quote">
+                    <p>The roast date on the bag changed how I buy coffee. I won't go back to supermarket beans.</p>
+                    <footer>Aarav M., comes in every Saturday</footer>
+                  </blockquote>
+                </div>
+                <div class="carousel-item">
+                  <blockquote class="quote">
+                    <p>The cold brew is the smoothest I've had, and the cardamom bun is worth arriving early for.</p>
+                    <footer>Neha K., works from the corner table</footer>
+                  </blockquote>
+                </div>
+                <div class="carousel-item">
+                  <blockquote class="quote">
+                    <p>They explained my pour-over without making me feel silly for asking. I now brew at home on weekends.</p>
+                    <footer>Rohan S., first visit in March</footer>
+                  </blockquote>
+                </div>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#reviews" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Previous review</span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#reviews" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Next review</span>
+              </button>
+            </div>
+            <p class="small mt-4 mb-0 sample-note">Sample reviews written for this demo page.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VISIT (hours + Bootstrap form) ============ -->
+    <section class="section" id="visit">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <h2 class="section-title">Come say hello</h2>
+            <p class="lead-narrow">12 Orchard Lane. Look for the green door next to the bookshop.</p>
+            <dl class="hours">
+              <dt>Monday to Friday</dt><dd>7:30 am to 7:00 pm</dd>
+              <dt>Saturday</dt><dd>8:00 am to 9:00 pm</dd>
+              <dt>Sunday</dt><dd>8:00 am to 5:00 pm</dd>
+            </dl>
+          </div>
+
+          <div class="col-lg-7">
+            <form id="contactForm" class="contact-card needs-validation" novalidate>
+              <h3 class="h4 mb-3">Send us a message</h3>
+              <div id="formAlert" class="alert alert-success d-none" role="status">
+                Thanks, your message is on its way. We reply within a day.
+              </div>
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label for="cname" class="form-label">Name</label>
+                  <input type="text" class="form-control" id="cname" required minlength="2">
+                  <div class="invalid-feedback">Enter your name.</div>
+                </div>
+                <div class="col-sm-6">
+                  <label for="cemail" class="form-label">Email</label>
+                  <input type="email" class="form-control" id="cemail" required>
+                  <div class="invalid-feedback">Enter a valid email address.</div>
+                </div>
+                <div class="col-12">
+                  <label for="cmsg" class="form-label">Message</label>
+                  <textarea class="form-control" id="cmsg" rows="4" required minlength="10"></textarea>
+                  <div class="invalid-feedback">Write at least 10 characters.</div>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-saffron btn-lg">Send message</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <span class="brand">Kettle &amp; Leaf</span>
+      <small>&copy; <span id="year">2026</span> Kettle &amp; Leaf. A demo page built for a Cognifyz internship task.</small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All submissions</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Course enrolment</h1>
+    <nav>
+      <a href="/">Enrol</a>
+      <a href="/submissions">All submissions</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card wide">
+      <h2>All submissions (<%= submissions.length %>)</h2>
+
+      <% if (submissions.length === 0) { %>
+        <p>No one has enrolled yet. <a href="/">Fill in the form</a> to add the first entry.</p>
+      <% } else { %>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th><th>Name</th><th>Email</th><th>Course</th>
+                <th>Mode</th><th>Interests</th><th>Submitted</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% submissions.forEach(function(s) { %>
+                <tr>
+                  <td><%= s.id %></td>
+                  <td><%= s.name %></td>
+                  <td><%= s.email %></td>
+                  <td><%= s.course %></td>
+                  <td><%= s.mode %></td>
+                  <td><%= s.interests.join(', ') || '-' %></td>
+                  <td><%= s.submittedAt %></td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

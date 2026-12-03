@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Habit tracker with accounts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <div>
+        <h1>Habit tracker</h1>
+        <p>Your habits are stored in a database and only you can see them.</p>
+      </div>
+      <div id="userBox" class="user-box" hidden>
+        <span>Signed in as <strong id="userName"></strong></span>
+        <button type="button" id="signOut" class="ghost">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= SIGNED OUT ================= -->
+  <section id="authView" class="wrap auth" hidden>
+    <div class="card">
+      <div class="tabs" role="tablist" aria-label="Account">
+        <button type="button" role="tab" id="tabLogin" aria-selected="true" aria-controls="loginForm">Sign in</button>
+        <button type="button" role="tab" id="tabRegister" aria-selected="false" aria-controls="registerForm">Create account</button>
+      </div>
+
+      <p id="authError" class="auth-error" role="alert" hidden></p>
+      <p id="authNotice" class="auth-notice" role="status" hidden></p>
+
+      <form id="loginForm" role="tabpanel" aria-labelledby="tabLogin" novalidate>
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" autocomplete="username">
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" autocomplete="current-password">
+        <button type="submit" class="btn wide">Sign in</button>
+      </form>
+
+      <form id="registerForm" role="tabpanel" aria-labelledby="tabRegister" novalidate hidden>
+        <label for="regName">Full name</label>
+        <input id="regName" type="text" autocomplete="name">
+        <label for="regEmail">Email</label>
+        <input id="regEmail" type="email" autocomplete="email">
+        <label for="regPassword">Password</label>
+        <input id="regPassword" type="password" autocomplete="new-password" aria-describedby="pwHint">
+        <p id="pwHint" class="hint">At least 8 characters with an uppercase letter, a lowercase letter, a number and a symbol.</p>
+        <button type="submit" class="btn wide">Create account</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= SIGNED IN ================= -->
+  <div id="appView" class="wrap layout" hidden>
+    <main>
+      <div id="banner" class="banner" role="alert" hidden>
+        <span id="bannerText"></span>
+        <button type="button" id="bannerClose" aria-label="Dismiss message">Dismiss</button>
+      </div>
+
+      <form id="addForm" class="card" novalidate>
+        <label for="newText">New habit</label>
+        <div class="row">
+          <input id="newText" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Stretch for 10 minutes">
+          <button type="submit" class="btn" id="addBtn">Add</button>
+        </div>
+      </form>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter habits">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="active" aria-pressed="false">To do</button>
+          <button type="button" data-filter="done" aria-pressed="false">Done</button>
+        </div>
+        <div class="search">
+          <label for="search" class="sr-only">Search habits</label>
+          <input id="search" type="search" placeholder="Search" autocomplete="off">
+        </div>
+      </div>
+
+      <p id="status" class="status-line" aria-live="polite"></p>
+      <ul id="list" class="list"></ul>
+    </main>
+
+    <aside class="console" aria-labelledby="consoleTitle">
+      <h2 id="consoleTitle">API calls</h2>
+      <p class="console-sub">Requests, newest first. Tokens and passwords are shortened or hidden here.</p>
+      <div class="try">
+        <span>Try a blocked request:</span>
+        <button type="button" data-try="none">No token</button>
+        <button type="button" data-try="bad">Tampered token</button>
+      </div>
+      <ol id="callLog" class="call-log"></ol>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

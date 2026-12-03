@@ -1,0 +1,13 @@
+{
+  "name": "task4-spa",
+  "version": "1.0.0",
+  "description": "Cognifyz Full Stack Internship - Task 4: Complex form validation, dynamic DOM manipulation and client-side routing",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/validators.test.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

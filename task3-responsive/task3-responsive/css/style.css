@@ -1,0 +1,263 @@
+/* =========================================================
+   Kettle & Leaf - Task 3: advanced CSS + responsive design
+   Loaded AFTER Bootstrap so these rules can override it.
+   ========================================================= */
+
+/* ---------- 1. Design tokens (CSS custom properties) ---------- */
+:root {
+  --forest: #17372f;
+  --forest-2: #1f4a3f;
+  --leaf: #3f7a62;
+  --mint: #f2f6f1;
+  --saffron: #f0b429;
+  --ink: #1c2421;
+  --muted: #55645d;
+  --line: #d5ded7;
+  --radius: 14px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ---------- 2. Base ---------- */
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+
+body {
+  font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--mint);
+  line-height: 1.6;
+}
+
+h1, h2, h3, .brand {
+  font-family: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+a:focus-visible, button:focus-visible, .form-control:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+/* ---------- 3. Navbar: sticky, blurred, animated underline ---------- */
+.site-nav {
+  background: rgba(23, 55, 47, 0.92);
+  backdrop-filter: blur(8px);
+}
+.site-nav .brand { font-size: 1.35rem; font-weight: 700; color: var(--mint); }
+.site-nav .nav-link {
+  position: relative;
+  color: rgba(242, 246, 241, 0.85);
+  transition: color 0.25s var(--ease);
+}
+.site-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  left: var(--bs-nav-link-padding-x, 0.5rem);
+  right: var(--bs-nav-link-padding-x, 0.5rem);
+  bottom: 0.2rem;
+  height: 2px;
+  background: var(--saffron);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
+}
+.site-nav .nav-link:hover,
+.site-nav .nav-link:focus-visible { color: #fff; }
+.site-nav .nav-link:hover::after,
+.site-nav .nav-link:focus-visible::after { transform: scaleX(1); }
+
+/* ---------- 4. Hero ---------- */
+.hero {
+  background: var(--forest);
+  color: var(--mint);
+  padding: clamp(3rem, 9vw, 6.5rem) 0;
+}
+.hero-title {
+  font-size: clamp(2.4rem, 6.2vw, 4.4rem);
+  font-weight: 700;
+  max-width: 14ch;
+  margin-bottom: 1.25rem;
+}
+.hero-sub {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  max-width: 46ch;
+  color: rgba(242, 246, 241, 0.82);
+  margin-bottom: 2rem;
+}
+
+/* Buttons: custom variants built on Bootstrap's .btn */
+.btn-saffron {
+  background: var(--saffron);
+  color: var(--ink);
+  font-weight: 700;
+  border: 0;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background-color 0.2s;
+}
+.btn-saffron:hover, .btn-saffron:focus-visible {
+  background: #ffc547;
+  color: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(240, 180, 41, 0.35);
+}
+.btn-saffron:active { transform: translateY(0); box-shadow: none; }
+
+.btn-ghost {
+  color: var(--mint);
+  border: 2px solid rgba(242, 246, 241, 0.5);
+  background: transparent;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.btn-ghost:hover, .btn-ghost:focus-visible {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: var(--forest);
+}
+
+/* The one animated moment: steam rising from the cup (CSS @keyframes) */
+.cup { width: min(100%, 380px); height: auto; }
+.steam {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  opacity: 0;
+  animation: steam 3.6s ease-in-out infinite;
+}
+.s2 { animation-delay: 1.2s; }
+.s3 { animation-delay: 2.4s; }
+@keyframes steam {
+  0%   { transform: translateY(10px) scaleY(0.9); opacity: 0; }
+  30%  { opacity: 0.85; }
+  100% { transform: translateY(-24px) scaleY(1.1); opacity: 0; }
+}
+
+/* ---------- 5. Sections ---------- */
+.section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
+.section-title { font-size: clamp(1.8rem, 4vw, 2.7rem); font-weight: 700; margin-bottom: 0.75rem; }
+.lead-narrow { max-width: 52ch; color: var(--muted); font-size: 1.1rem; }
+
+.feature { border-left: 3px solid var(--saffron); padding-left: 1rem; }
+.feature h2 { font-weight: 700; }
+.feature p { color: var(--muted); }
+
+/* ---------- 6. Menu: Bootstrap pills restyled through its CSS variables ---------- */
+.menu-tabs {
+  --bs-nav-link-color: var(--forest);
+  --bs-nav-link-hover-color: var(--leaf);
+  --bs-nav-pills-link-active-bg: var(--forest);
+  --bs-nav-pills-link-active-color: var(--mint);
+  --bs-nav-pills-border-radius: 999px;
+  gap: 0.25rem;
+}
+.menu-tabs .nav-link { font-weight: 700; transition: background-color 0.25s, color 0.25s; }
+
+.menu-card {
+  height: 100%;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s;
+}
+.menu-card h3 { font-size: 1.2rem; font-weight: 700; margin: 0; }
+.menu-card p { color: var(--muted); margin: 0.5rem 0 0; }
+.menu-card .price { font-weight: 700; color: var(--forest); white-space: nowrap; }
+
+/* hover lift only on devices that actually hover (not touch screens) */
+@media (hover: hover) {
+  .menu-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--leaf);
+    box-shadow: 0 14px 28px rgba(23, 55, 47, 0.12);
+  }
+}
+
+/* ---------- 7. Process: CSS Grid ---------- */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+.step { position: relative; padding-top: 1.75rem; border-top: 2px solid var(--line); }
+.step h3 { font-size: 1.25rem; font-weight: 700; }
+.step p { color: var(--muted); margin: 0; }
+.step .num {
+  position: absolute;
+  top: -1.1rem;
+  left: 0;
+  width: 2.1rem;
+  height: 2.1rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--mint);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* ---------- 8. Reviews band ---------- */
+.quote-band { background: var(--forest); color: var(--mint); }
+.quote-band .carousel { padding: 0 3rem 2.5rem; }
+.quote { margin: 0; min-height: 9rem; }
+.quote p {
+  font-family: "Bricolage Grotesque", "DM Sans", sans-serif;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  line-height: 1.35;
+  margin-bottom: 1rem;
+}
+.quote footer { color: rgba(242, 246, 241, 0.75); }
+.carousel-indicators { margin-bottom: 0; }
+.carousel-indicators [data-bs-target] { background-color: var(--saffron); }
+.sample-note { color: rgba(242, 246, 241, 0.6); }
+
+/* ---------- 9. Visit + form ---------- */
+.hours { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1.5rem; margin-top: 1.5rem; }
+.hours dt { font-weight: 700; }
+.hours dd { margin: 0; color: var(--muted); }
+
+.contact-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+.contact-card .form-control { transition: border-color 0.2s, box-shadow 0.2s; }
+.contact-card .form-control:focus {
+  border-color: var(--leaf);
+  box-shadow: 0 0 0 0.25rem rgba(63, 122, 98, 0.25);
+}
+
+/* ---------- 10. Footer ---------- */
+.site-footer { background: var(--forest); color: rgba(242, 246, 241, 0.8); padding: 1.75rem 0; }
+.site-footer .brand { color: var(--mint); font-size: 1.15rem; font-weight: 700; }
+
+/* ---------- 11. Scroll reveal (only when JS is on) ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- 12. Responsive tweaks beyond Bootstrap's grid ---------- */
+@media (max-width: 991.98px) {
+  .hero-title { max-width: none; }
+  .cup { width: min(70%, 300px); }
+}
+@media (max-width: 575.98px) {
+  .hero .btn { width: 100%; }
+  .quote-band .carousel { padding: 0 0 2.5rem; }
+  .carousel-control-prev, .carousel-control-next { display: none; }
+  .hours { grid-template-columns: 1fr; gap: 0.1rem; }
+  .hours dd { margin-bottom: 0.75rem; }
+  .site-footer { text-align: center; }
+}
+
+/* ---------- 13. Respect reduced-motion settings ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .steam { animation: none; opacity: 0.6; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  * { transition-duration: 0.01ms !important; }
+}

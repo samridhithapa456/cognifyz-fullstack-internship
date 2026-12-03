@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Streakly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <button type="button" class="skip" id="skipLink">Skip to content</button>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#/">Streakly</a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="#/" data-route="/">Home</a></li>
+          <li data-auth="out"><a href="#/signup" data-route="/signup">Sign up</a></li>
+          <li data-auth="in" hidden><a href="#/habits" data-route="/habits">My habits</a></li>
+          <li data-auth="in" hidden><button type="button" id="signOut" class="link-btn">Sign out</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- The router puts one of the <template>s below into this element -->
+  <main id="app" class="wrap" tabindex="-1"></main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ================= VIEW TEMPLATES ================= -->
+
+  <template id="tpl-home">
+    <section class="hero">
+      <div>
+        <h1 tabindex="-1">Small habits, kept daily.</h1>
+        <p class="lead">Write down the little things you want to do every day, tick them off, and watch the bar fill up.</p>
+        <a class="btn" id="homeCta" href="#/signup">Create your account</a>
+      </div>
+      <div class="week" aria-hidden="true">
+        <span class="day on" style="--i:0">M</span>
+        <span class="day on" style="--i:1">T</span>
+        <span class="day on" style="--i:2">W</span>
+        <span class="day on" style="--i:3">T</span>
+        <span class="day on" style="--i:4">F</span>
+        <span class="day" style="--i:5">S</span>
+        <span class="day" style="--i:6">S</span>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-signup">
+    <section class="narrow">
+      <h1 tabindex="-1">Create your account</h1>
+      <p class="sub">It takes a minute. Your details stay in this browser and your password is never saved.</p>
+
+      <form id="signupForm" class="panel" novalidate>
+        <p id="formSummary" class="form-summary" role="alert" hidden></p>
+
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input id="fullName" name="fullName" type="text" autocomplete="name" aria-describedby="err-fullName">
+          <p class="field-error" id="err-fullName"></p>
+        </div>
+
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username" aria-describedby="hint-username err-username">
+          <p class="hint" id="hint-username">4 to 16 characters. Letters, numbers and underscores, starting with a letter.</p>
+          <p class="field-error" id="err-username"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" aria-describedby="err-email">
+          <p class="field-error" id="err-email"></p>
+        </div>
+
+        <div class="field">
+          <label for="dob">Date of birth</label>
+          <input id="dob" name="dob" type="date" autocomplete="bday" aria-describedby="err-dob">
+          <p class="field-error" id="err-dob"></p>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="pw-row">
+            <input id="password" name="password" type="password" autocomplete="new-password" aria-describedby="meterLabel rules err-password">
+            <button type="button" id="togglePw" class="link-btn" aria-pressed="false">Show</button>
+          </div>
+          <div class="meter" aria-hidden="true"><div class="meter-bar" id="meterBar" data-score="0"></div></div>
+          <p id="meterLabel" class="meter-label">Strength: not set</p>
+          <ul id="rules" class="rules" aria-label="Password requirements"></ul>
+          <p class="field-error" id="err-password"></p>
+        </div>
+
+        <div class="field">
+          <label for="confirm">Confirm password</label>
+          <input id="confirm" name="confirm" type="password" autocomplete="new-password" aria-describedby="err-confirm">
+          <p class="field-error" id="err-confirm"></p>
+        </div>
+
+        <div class="field">
+          <label class="check"><input id="terms" name="terms" type="checkbox" aria-describedby="err-terms"> I accept the terms of use</label>
+          <p class="field-error" id="err-terms"></p>
+        </div>
+
+        <button type="submit" class="btn">Create account</button>
+      </form>
+    </section>
+  </template>
+
+  <template id="tpl-habits">
+    <section class="narrow">
+      <h1 tabindex="-1" id="greet"></h1>
+
+      <div class="panel">
+        <div class="progress-top"><span id="progressText"></span><strong id="progressPct"></strong></div>
+        <div class="track" role="progressbar" aria-label="Habits done today" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <form id="habitForm" class="panel" novalidate>
+        <label for="habitInput">New habit</label>
+        <div class="add-row">
+          <input id="habitInput" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Read for 20 minutes" aria-describedby="habitError">
+          <button class="btn" type="submit">Add</button>
+        </div>
+        <p class="field-error" id="habitError" aria-live="polite"></p>
+        <div class="chips">
+          <span>Quick add:</span>
+          <button type="button" class="chip" data-habit="Drink water">Drink water</button>
+          <button type="button" class="chip" data-habit="Read 20 minutes">Read 20 minutes</button>
+          <button type="button" class="chip" data-habit="Walk 15 minutes">Walk 15 minutes</button>
+        </div>
+      </form>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter habits">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="active" aria-pressed="false">To do</button>
+          <button type="button" data-filter="done" aria-pressed="false">Done</button>
+        </div>
+        <button type="button" id="clearDone" class="link-btn">Clear completed</button>
+      </div>
+
+      <ul id="habitList" class="habit-list"></ul>
+      <p id="emptyState" class="empty" hidden></p>
+    </section>
+  </template>
+
+  <template id="tpl-notfound">
+    <section class="narrow">
+      <h1 tabindex="-1">Page not found</h1>
+      <p class="sub">There is nothing at this address.</p>
+      <a class="btn" href="#/">Go to the home page</a>
+    </section>
+  </template>
+
+  <script src="js/validators.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

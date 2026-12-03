@@ -1,0 +1,33 @@
+<%- include('partials/header', { title: 'All registrations' }) %>
+
+<section class="card wide">
+  <h2>All registrations (<%= registrations.length %>)</h2>
+
+  <% if (registrations.length === 0) { %>
+    <p>Nobody has registered yet. <a href="/">Fill in the form</a> to add the first entry.</p>
+  <% } else { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Name</th><th>Email</th><th>Mobile</th><th>Age</th><th>Workshop</th><th>Session</th><th>Skills</th></tr>
+        </thead>
+        <tbody>
+          <% registrations.forEach(function(r) { %>
+            <tr>
+              <td><%= r.id %></td>
+              <td><%= r.name %></td>
+              <td><%= r.email %></td>
+              <td><%= r.phone %></td>
+              <td><%= r.age %></td>
+              <td><%= r.workshop === 'Other' ? 'Other: ' + r.otherWorkshop : r.workshop %></td>
+              <td><%= r.session %></td>
+              <td><%= r.skills.join(', ') %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

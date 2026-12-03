@@ -1,0 +1,13 @@
+{
+  "name": "task5-rest-api",
+  "version": "1.0.0",
+  "description": "Cognifyz Full Stack Internship - Task 5: API integration and front-end interaction (REST + CRUD)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/store.test.js && node test/api.test.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

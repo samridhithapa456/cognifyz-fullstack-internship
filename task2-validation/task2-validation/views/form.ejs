@@ -1,0 +1,235 @@
+<%- include('partials/header', { title: 'Workshop registration' }) %>
+
+<form id="regForm" action="/register" method="POST" class="card" novalidate>
+  <h2>Reserve your seat</h2>
+
+  <% if (Object.keys(errors).length > 0) { %>
+    <p id="summary" style="background:#fdecea;color:#8a1f17;padding:0.7rem 0.9rem;border-radius:6px;margin:0 0 1.2rem;">
+      The server found <%= Object.keys(errors).length %> problem(s). Fix the highlighted fields and submit again.
+    </p>
+  <% } else { %>
+    <p id="summary" style="display:none;background:#fdecea;color:#8a1f17;padding:0.7rem 0.9rem;border-radius:6px;margin:0 0 1.2rem;"></p>
+  <% } %>
+
+  <div class="field">
+    <label for="name">Full name</label>
+    <input type="text" id="name" name="name" value="<%= data.name %>" autocomplete="name">
+    <p class="error" id="err-name" style="display:none"><%= errors.name || '' %></p>
+  </div>
+
+  <div class="field">
+    <label for="email">Email address</label>
+    <input type="email" id="email" name="email" value="<%= data.email %>" autocomplete="email">
+    <p class="error" id="err-email" style="display:none"><%= errors.email || '' %></p>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label for="phone">Mobile number</label>
+      <input type="tel" id="phone" name="phone" value="<%= data.phone %>" inputmode="numeric" maxlength="10">
+      <p class="error" id="err-phone" style="display:none"><%= errors.phone || '' %></p>
+    </div>
+    <div class="field">
+      <label for="age">Age</label>
+      <input type="number" id="age" name="age" value="<%= data.age %>">
+      <p class="error" id="err-age" style="display:none"><%= errors.age || '' %></p>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="workshop">Workshop</label>
+    <select id="workshop" name="workshop">
+      <option value="">Choose a workshop</option>
+      <% workshops.forEach(function(w) { %>
+        <option value="<%= w %>" <%= data.workshop === w ? 'selected' : '' %>><%= w %></option>
+      <% }); %>
+    </select>
+    <p class="error" id="err-workshop" style="display:none"><%= errors.workshop || '' %></p>
+  </div>
+
+  <!-- Appears only when "Other" is chosen -->
+  <div class="field" id="otherBox" style="display:none">
+    <label for="otherWorkshop">Which topic?</label>
+    <input type="text" id="otherWorkshop" name="otherWorkshop" value="<%= data.otherWorkshop %>">
+    <p class="error" id="err-otherWorkshop" style="display:none"><%= errors.otherWorkshop || '' %></p>
+  </div>
+
+  <fieldset class="field">
+    <legend>Session time</legend>
+    <% sessions.forEach(function(s) { %>
+      <label class="inline"><input type="radio" name="session" value="<%= s %>" <%= data.session === s ? 'checked' : '' %>> <%= s %></label>
+    <% }); %>
+    <p class="error" id="err-session" style="display:none"><%= errors.session || '' %></p>
+  </fieldset>
+
+  <fieldset class="field">
+    <legend>Skills you already have</legend>
+    <% skillOptions.forEach(function(s) { %>
+      <label class="inline"><input type="checkbox" name="skills" value="<%= s %>" <%= data.skills.includes(s) ? 'checked' : '' %>> <%= s %></label>
+    <% }); %>
+    <p class="error" id="err-skills" style="display:none"><%= errors.skills || '' %></p>
+  </fieldset>
+
+  <div class="field">
+    <label for="bio">Why do you want to join? (optional)</label>
+    <textarea id="bio" name="bio" rows="3"><%= data.bio %></textarea>
+    <p id="count" style="margin:0.25rem 0 0;font-size:0.85rem;color:#5b6475;text-align:right;">0 / 200</p>
+    <p class="error" id="err-bio" style="display:none"><%= errors.bio || '' %></p>
+  </div>
+
+  <div class="field">
+    <label class="inline" style="margin-right:0;"><input type="checkbox" id="terms" name="terms" <%= data.terms ? 'checked' : '' %>> I accept the workshop terms</label>
+    <p class="error" id="err-terms" style="display:none"><%= errors.terms || '' %></p>
+  </div>
+
+  <button type="submit" id="submitBtn">Register</button>
+
+  <p style="margin:1.4rem 0 0;font-size:0.85rem;color:#5b6475;">
+    <label class="inline" style="font-size:0.85rem;margin:0;">
+      <input type="checkbox" id="skipChecks"> Demo only: turn off browser checks to test server validation
+    </label>
+  </p>
+</form>
+
+<script>
+(function () {
+  var form = document.getElementById('regForm');
+  var shown = {};   // which fields currently show an error
+
+  // ---- One rule per field. Each returns '' when valid, or a message. ----
+  var rules = {
+    name: function () {
+      var v = form.elements['name'].value.trim();
+      if (!v) return 'Enter your full name.';
+      if (!/^[A-Za-z][A-Za-z .'-]{1,49}$/.test(v)) return 'Use 2-50 letters. Spaces, dots, hyphens and apostrophes are allowed.';
+      return '';
+    },
+    email: function () {
+      var v = form.elements['email'].value.trim();
+      if (!v) return 'Enter your email address.';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Enter a valid email, like name@example.com.';
+      return '';
+    },
+    phone: function () {
+      var v = form.elements['phone'].value.trim();
+      if (!v) return 'Enter your mobile number.';
+      if (!/^[6-9]\d{9}$/.test(v)) return 'Enter a 10-digit mobile number starting with 6, 7, 8 or 9.';
+      return '';
+    },
+    age: function () {
+      var v = form.elements['age'].value.trim();
+      if (!v) return 'Enter your age.';
+      var n = Number(v);
+      if (!Number.isInteger(n) || n < 18 || n > 60) return 'Age must be a whole number from 18 to 60.';
+      return '';
+    },
+    workshop: function () {
+      return form.elements['workshop'].value ? '' : 'Choose a workshop.';
+    },
+    otherWorkshop: function () {
+      if (form.elements['workshop'].value !== 'Other') return '';
+      var len = form.elements['otherWorkshop'].value.trim().length;
+      return (len < 3 || len > 40) ? 'Tell us the topic in 3-40 characters.' : '';
+    },
+    session: function () {
+      return form.querySelector('input[name="session"]:checked') ? '' : 'Choose a session time.';
+    },
+    skills: function () {
+      return form.querySelectorAll('input[name="skills"]:checked').length ? '' : 'Pick at least one skill.';
+    },
+    bio: function () {
+      return form.elements['bio'].value.trim().length > 200 ? 'Keep this under 200 characters.' : '';
+    },
+    terms: function () {
+      return form.elements['terms'].checked ? '' : 'You need to accept the terms to register.';
+    }
+  };
+
+  // ---- Show or clear a message, and restyle the input with inline styles ----
+  function setError(field, msg) {
+    var box = document.getElementById('err-' + field);
+    box.textContent = msg;
+    box.style.display = msg ? 'block' : 'none';
+    shown[field] = !!msg;
+
+    var input = document.getElementById(field);
+    if (input && input.type !== 'checkbox') {
+      input.style.borderColor = msg ? '#c0392b' : '#2e7d32';
+      input.style.backgroundColor = msg ? '#fff6f5' : '#ffffff';
+    }
+  }
+
+  function check(field) {
+    var msg = rules[field]();
+    setError(field, msg);
+    return msg;
+  }
+
+  function checkAll() {
+    var firstBad = null;
+    Object.keys(rules).forEach(function (field) {
+      if (check(field) && !firstBad) firstBad = field;
+    });
+    return firstBad;
+  }
+
+  // ---- Interaction 1: live validation ----
+  Object.keys(rules).forEach(function (field) {
+    var els = form.querySelectorAll('[name="' + field + '"]');
+    Array.prototype.forEach.call(els, function (el) {
+      el.addEventListener('blur', function () { check(field); });
+      el.addEventListener('change', function () { check(field); });
+      // once an error is showing, clear it as soon as the user fixes it
+      el.addEventListener('input', function () { if (shown[field]) check(field); });
+    });
+  });
+
+  // ---- Interaction 2: show the extra box only for "Other" ----
+  var workshop = document.getElementById('workshop');
+  var otherBox = document.getElementById('otherBox');
+  function toggleOther() {
+    otherBox.style.display = workshop.value === 'Other' ? 'block' : 'none';
+  }
+  workshop.addEventListener('change', toggleOther);
+  toggleOther();
+
+  // ---- Interaction 3: live character counter ----
+  var bio = document.getElementById('bio');
+  var count = document.getElementById('count');
+  function updateCount() {
+    var n = bio.value.length;
+    count.textContent = n + ' / 200';
+    count.style.color = n > 200 ? '#c0392b' : (n > 170 ? '#b26a00' : '#5b6475');
+  }
+  bio.addEventListener('input', updateCount);
+  updateCount();
+
+  // ---- Submit: block the request if anything is invalid ----
+  form.addEventListener('submit', function (e) {
+    var summary = document.getElementById('summary');
+    if (document.getElementById('skipChecks').checked) return;   // demo mode: let the server decide
+
+    var firstBad = checkAll();
+    if (firstBad) {
+      e.preventDefault();
+      summary.textContent = 'Please fix the highlighted fields before submitting.';
+      summary.style.display = 'block';
+      var target = document.getElementById(firstBad) || form.querySelector('[name="' + firstBad + '"]');
+      if (target) target.focus();
+    } else {
+      summary.style.display = 'none';
+      var btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+    }
+  });
+
+  // ---- If the server sent errors back, mark those fields ----
+  Object.keys(rules).forEach(function (field) {
+    var box = document.getElementById('err-' + field);
+    if (box.textContent.trim()) setError(field, box.textContent.trim());
+  });
+})();
+</script>
+
+<%- include('partials/footer') %>

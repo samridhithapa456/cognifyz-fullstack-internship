@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enrolment received</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Course enrolment</h1>
+    <nav>
+      <a href="/">Enrol</a>
+      <a href="/submissions">All submissions</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Thanks, <%= entry.name %>. We have your enrolment.</h2>
+      <dl>
+        <dt>Email</dt><dd><%= entry.email %></dd>
+        <dt>Course</dt><dd><%= entry.course %></dd>
+        <dt>Mode</dt><dd><%= entry.mode %></dd>
+        <dt>Interests</dt>
+        <dd><%= entry.interests.length ? entry.interests.join(', ') : 'None selected' %></dd>
+        <dt>Message</dt><dd><%= entry.message || 'None' %></dd>
+        <dt>Submitted</dt><dd><%= entry.submittedAt %></dd>
+      </dl>
+      <a class="button" href="/">Submit another response</a>
+    </section>
+  </main>
+</body>
+</html>
